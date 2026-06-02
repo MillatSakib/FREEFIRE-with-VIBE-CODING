@@ -1,0 +1,24 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        NEXT_PUBLIC_SOCKET_URL: ${NEXT_PUBLIC_SOCKET_URL:-http://localhost:3001}
+    image: freefire-web:latest
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - socket
+    restart: unless-stopped
+
+  socket:
+    build:
+      context: .
+      target: socket
+    image: freefire-socket:latest
+    environment:
+      SOCKET_PORT: 3001
+    ports:
+      - "${SOCKET_PORT:-3001}:3001"
+    restart: unless-stopped

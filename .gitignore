@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Production/runtime artifacts
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Local tooling and editor files
+.DS_Store
+.vscode/
+.idea/
+.agents/
+.codex/
+
+# Docker/local compose overrides
+docker-compose.override.yml
+
+# Misc cache
+.cache/
+coverage/

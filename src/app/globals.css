@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --fire: #ff6b00;
+  --fire2: #ffaa00;
+  --bg-dark: #0a0705;
+  --bg-panel: rgba(10,6,2,0.88);
+  --border-fire: rgba(255,150,0,0.45);
+  --text-bright: #fff8f0;
+  --red: #ff3333;
+  --blue: #00bfff;
+  --green: #22cc44;
+}
+
+body {
+  background: var(--bg-dark);
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: var(--text-bright);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap');
+
+canvas { display: block; }
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-fire);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.btn-fire {
+  background: linear-gradient(135deg, var(--fire), var(--fire2));
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(255,120,0,0.5);
+  letter-spacing: 1px;
+}
+.btn-fire:hover { transform: scale(1.04); box-shadow: 0 6px 28px rgba(255,120,0,0.75); }
+.btn-fire:active { transform: scale(0.97); }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border-fire);
+  border-radius: 10px;
+  color: var(--fire2);
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-outline:hover { background: rgba(255,150,0,0.12); border-color: var(--fire); }
+
+input.game-input {
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid var(--border-fire);
+  border-radius: 8px;
+  color: var(--text-bright);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+input.game-input:focus { border-color: var(--fire2); }
+input.game-input::placeholder { color: rgba(255,200,150,0.35); }
+
+.game-title {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  color: var(--fire2);
+  text-shadow: 0 0 30px rgba(255,170,0,0.6), 0 0 60px rgba(255,100,0,0.3);
+  letter-spacing: 4px;
+}
+
+.killfeed-item {
+  animation: kfIn 0.2s ease, kfOut 0.4s ease 2.6s forwards;
+  border-left: 3px solid var(--red);
+  background: rgba(0,0,0,0.75);
+  border-radius: 0 8px 8px 0;
+}
+@keyframes kfIn {
+  from { opacity:0; transform:translateX(30px); }
+  to { opacity:1; transform:translateX(0); }
+}
+@keyframes kfOut {
+  to { opacity:0; transform:translateX(30px); }
+}
+
+.notif-pop {
+  animation: popIn 0.18s ease;
+}
+@keyframes popIn {
+  from { transform:translate(-50%,-50%) scale(0.7); }
+  to { transform:translate(-50%,-50%) scale(1); }
+}
+
+.hpbar-wrap {
+  background: #1a1a1a;
+  border-radius: 5px;
+  border: 1px solid #333;
+  overflow: hidden;
+}
+
+.reload-bar-fill {
+  background: linear-gradient(90deg, var(--fire), var(--fire2));
+  border-radius: 4px;
+  transition: width 0.05s linear;
+}
+
+/* Lobby chat */
+.chat-msg { font-size: 12px; padding: 3px 0; border-bottom: 1px solid rgba(255,150,0,0.1); }
+.chat-msg .name { color: var(--fire2); font-weight: 700; margin-right: 6px; }
